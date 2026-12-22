@@ -28,6 +28,7 @@ public class Forgotten {
  var book=new ItemStack(Items.WRITTEN_BOOK);var tag=book.getOrCreateTag();tag.putString("title","The Forgotten "+(c+1));tag.putString("author","Unknown");var pages=new ListTag();pages.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(NOTES[c]))));tag.put("pages",pages);if(!p.getInventory().add(book))p.drop(book,false);
  p.sendSystemMessage(Component.literal(NOTES[c]));d.putInt("chapter",++c);
  }
+ NightDarkness.tick(p,t);
  CaveTrap.tick(p,d,t,c); HorrorEvents.tick(p,d,t,c);
  if(c==0||t%4800!=0)return;
  var l=p.serverLevel();
