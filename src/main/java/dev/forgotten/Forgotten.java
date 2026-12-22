@@ -49,5 +49,5 @@ public class Forgotten {
  
  }
  }
- @SubscribeEvent public void cleanup(TickEvent.LevelTickEvent e){if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel l)||l.getGameTime()%20!=0)return;for(var x:l.getAllEntities())if(x.getTags().contains("forgotten_temporary")){if(l.getGameTime()>=x.getPersistentData().getLong("expire"))x.discard();else {if(x instanceof Zombie z){MimicBrain.tick(l,z);EncounterBrain.tick(l,z);}}}}
+ @SubscribeEvent public void cleanup(TickEvent.LevelTickEvent e){if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel l)||l.getGameTime()%20!=0)return;for(var x:l.getAllEntities())if(x.getTags().contains("forgotten_temporary")){if(l.getGameTime()>=x.getPersistentData().getLong("expire"))x.discard();else {if(x instanceof HorrorMob z){MimicBrain.tick(l,z);EncounterBrain.tick(l,z);}}}}
 }

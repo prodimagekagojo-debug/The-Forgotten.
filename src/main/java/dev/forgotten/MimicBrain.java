@@ -1,6 +1,5 @@
 package dev.forgotten;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -8,7 +7,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.*;
 public final class MimicBrain {
- public static void tick(ServerLevel l,Zombie z){
+ public static void tick(ServerLevel l,HorrorMob z){
  var d=z.getPersistentData(); if(!d.hasUUID("victim"))return;
  var target=l.getPlayerByUUID(d.getUUID("victim"));if(target==null)return;
  if(l.getGameTime()>=d.getLong("reveal")){z.setCustomName(net.minecraft.network.chat.Component.literal("The Mimic"));z.setTarget(target);z.setSilent(false);z.setSprinting(true);return;}

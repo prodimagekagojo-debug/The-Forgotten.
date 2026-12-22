@@ -1,6 +1,5 @@
 package dev.forgotten;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.effect.*;
 import net.minecraft.sounds.*;
@@ -14,7 +13,7 @@ public final class EncounterBrain {
  if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel l))return;
  for(var x:l.getAllEntities())if(x.getTags().contains("forgotten_temporary"))PredatorPhysics.tick(x);
  }
- public static void tick(ServerLevel l,Zombie z){
+ public static void tick(ServerLevel l,HorrorMob z){
  var id=ForgeRegistries.ENTITY_TYPES.getKey(z.getType());if(id==null||!id.getNamespace().equals("forgotten")||id.getPath().equals("mimic"))return;
  var p=l.getNearestPlayer(z,32);if(p==null||p.isCreative()||p.isSpectator())return;
  double dist=z.distanceTo(p);String name=id.getPath();var speed=z.getAttribute(Attributes.MOVEMENT_SPEED);
