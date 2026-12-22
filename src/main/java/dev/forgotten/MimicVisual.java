@@ -15,7 +15,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid="forgotten",value=Dist.CLIENT)
 public final class MimicVisual {
  static final Map<String,ModelPart> MODELS=new HashMap<>();
- static final Set<String> NAMES=Set.of("Watcher","Hollow","Crawler","Faceless","Echo","Lost Miner","Ash Walker","Pale One","Night Guest","Grave Keeper","Silent Child","Blind Hunter","Wanderer","Bone Singer","Drowned Memory","False Friend","Shadow","Witch of Ash","Void Herald","Red Eye","Buried One","Forgotten","The Mimic");
+ static final Set<String> NAMES=Set.of("Watcher","Hollow","Crawler","Faceless","Echo","Lost Miner","Ash Walker","Pale One","Night Guest","Grave Keeper","Silent Child","Blind Hunter","Wanderer","Bone Singer","Drowned Memory","False Friend","Shadow","Witch of Ash","Void Herald","Red Eye","Buried One","Forgotten","The Mimic","Вексель");
  static ModelPart build(String name){
  var mesh=new MeshDefinition();var root=mesh.getRoot();boolean crawl=Set.of("Crawler","Silent Child","Blind Hunter","Shadow").contains(name);
  float h= name.equals("Forgotten")?18:12+(Math.floorMod(name.hashCode(),5));
@@ -42,8 +42,8 @@ public final class MimicVisual {
  if(mob.isNoGravity())for(int i=0;i<2;i++){model.getChild("arm"+i).xRot=-1.1f+Mth.sin(t*.4f+i*Mth.PI)*.4f;model.getChild("leg"+i).xRot=.7f+Mth.cos(t*.4f+i*Mth.PI)*.4f;}
  var pose=e.getPoseStack();pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(180-mob.yBodyRot));
  if(mob.isNoGravity()){pose.translate(0,mob.getBbHeight(),0);pose.mulPose(Axis.ZP.rotationDegrees(180));}else if(mob.horizontalCollision&&!mob.onGround())pose.mulPose(Axis.XP.rotationDegrees(-90));
- pose.scale(-1,-1,1);pose.translate(0,-1.501,0);
- String texture=name.equals("The Mimic")?"mimic":name.toLowerCase(Locale.ROOT).replace(' ','_');
+ if(name.equals("Вексель"))pose.scale(2.4f,1.25f,1.9f);pose.scale(-1,-1,1);pose.translate(0,-1.501,0);
+ String texture=name.equals("Вексель")?"hollow":name.equals("The Mimic")?"mimic":name.toLowerCase(Locale.ROOT).replace(' ','_');
  model.render(pose,e.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(new ResourceLocation("forgotten","textures/entity/"+texture+".png"))),e.getPackedLight(),OverlayTexture.NO_OVERLAY);
  pose.popPose();e.setCanceled(true);
  }
