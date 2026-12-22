@@ -12,6 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.1.1'
+      - name: Generate original ambient audio
+        run: |
+          mkdir -p src/main/resources/assets/forgotten/sounds
+          ffmpeg -y -f lavfi -i "anoisesrc=color=pink:duration=5:amplitude=0.15" -af "bandpass=f=650:w=400,tremolo=f=4:d=0.8,afade=t=out:st=3:d=2" -c:a libvorbis src/main/resources/assets/forgotten/sounds/whisper.ogg
+          ffmpeg -y -f lavfi -i "sine=frequency=48:duration=4" -af "tremolo=f=1.8:d=0.95,afade=t=out:st=2:d=2" -c:a libvorbis src/main/resources/assets/forgotten/sounds/pulse.ogg
       - run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:

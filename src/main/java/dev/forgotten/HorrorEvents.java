@@ -17,8 +17,8 @@ public final class HorrorEvents {
  if(eclipse&&t%100==0){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,140,0));p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,140,0));}
  if(t<d.getLong("event_next"))return;d.putLong("event_next",t+(eclipse?600:1800)+r.nextInt(3600));
  int event=r.nextInt(5);
- if(event==0){l.playSound(null,p.blockPosition().offset(5,0,3),SoundEvents.CAVE_VINES_PICK_BERRIES,SoundSource.AMBIENT,1,.4f);return;}
- if(event==1){p.sendSystemMessage(Component.literal("Ты слышишь шаги позади."));l.playSound(null,p.blockPosition(),SoundEvents.ZOMBIE_STEP,SoundSource.AMBIENT,1,.7f);return;}
+ if(event==0){l.playSound(null,p.blockPosition().offset(5,0,3),net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation("forgotten","whisper")),SoundSource.AMBIENT,1,.4f);return;}
+ if(event==1){p.sendSystemMessage(Component.literal("Ты слышишь шаги позади."));l.playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation("forgotten","pulse")),SoundSource.AMBIENT,1,.7f);return;}
  if(event==2){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,60));return;}
  int i=r.nextInt(Math.min(TYPES.length,3+c*2));var b=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.blockPosition().offset(10+r.nextInt(8),0,8));
  if(Math.abs(b.getY()-p.getBlockY())>8)return;
