@@ -17,17 +17,18 @@ import net.minecraft.world.level.block.*;
 @Mod("forgotten")
 public class Forgotten {
  public Forgotten(){MinecraftForge.EVENT_BUS.register(this);}
- static final int[] TIMES={1,20,40,60,90,120};
- static final String[] NOTES={"Оно слышит шаги.","Я видел своего друга дважды.","Мы исчезали по одному.","Двойники помнят наши имена.","Доживи до рассвета.","Оно всё ещё помнит тебя."};
+ static final int[] TIMES={1,20,45,75,110,150,190,230,270,310,350,420};
+ static final String[] NOTES={"Оно слышит шаги.","Я видел своего друга дважды.","Мы исчезали по одному.","Двойники помнят наши имена.","Доживи до рассвета.","Оно всё ещё помнит тебя.","Вход в шахту исчез.","Кто-то открывает двери ночью.","Не доверяй голосам.","Следы ведут под землю.","Последний свидетель исчез.","Ты пережил семь часов. Оно осталось."};
  @SubscribeEvent public void tick(TickEvent.PlayerTickEvent e){
  if(e.phase!=TickEvent.Phase.END || !(e.player instanceof ServerPlayer p)||!p.isAlive()||p.isCreative()||p.isSpectator())return;
  var root=p.getPersistentData(); var d=root.getCompound("PlayerPersisted");root.put("PlayerPersisted",d);
  long t=d.getLong("forgotten_ticks")+1;d.putLong("forgotten_ticks",t);
  int c=d.getInt("chapter");
- if(c<6&&t>=TIMES[c]*1200L){
+ if(c<TIMES.length&&t>=TIMES[c]*1200L){
  var book=new ItemStack(Items.WRITTEN_BOOK);var tag=book.getOrCreateTag();tag.putString("title","The Forgotten "+(c+1));tag.putString("author","Unknown");var pages=new ListTag();pages.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(NOTES[c]))));tag.put("pages",pages);if(!p.getInventory().add(book))p.drop(book,false);
  p.sendSystemMessage(Component.literal(NOTES[c]));d.putInt("chapter",++c);
  }
+ CaveTrap.tick(p,d,t,c);
  if(c==0||t%1200!=0)return;
  var l=p.serverLevel();
  l.playSound(null,p.blockPosition().offset(4,0,-4),SoundEvents.ENDERMAN_STARE,SoundSource.AMBIENT,0.7f,0.6f);
