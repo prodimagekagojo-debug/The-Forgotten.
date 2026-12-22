@@ -15,7 +15,10 @@ public final class HorrorEvents {
  boolean eclipse=t<d.getLong("eclipse_end");
  if(eclipse&&t%100==0){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,140,0));p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,140,0));}
  if(t<d.getLong("event_next"))return;d.putLong("event_next",t+(eclipse?600:1800)+r.nextInt(3600));
- int event=r.nextInt(5);
+ int event=r.nextInt(8);
+ if(event==5){l.playSound(null,p.blockPosition().offset(-4,0,2),SoundEvents.WOODEN_DOOR_OPEN,SoundSource.AMBIENT,.7f,.8f);return;}
+ if(event==6){l.playSound(null,p.blockPosition().offset(0,3,0),SoundEvents.STONE_STEP,SoundSource.AMBIENT,1,.6f);return;}
+ if(event==7){l.playSound(null,p.blockPosition().offset(3,0,-3),SoundEvents.GLASS_BREAK,SoundSource.AMBIENT,.6f,.7f);return;}
  if(event==0){l.playSound(null,p.blockPosition().offset(5,0,3),ForgottenRegistry.WHISPER.get(),SoundSource.AMBIENT,1,.4f);return;}
  if(event==1){p.sendSystemMessage(Component.literal("Ты слышишь шаги позади."));l.playSound(null,p.blockPosition(),ForgottenRegistry.PULSE.get(),SoundSource.AMBIENT,1,.7f);return;}
  if(event==2){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,60));return;}
