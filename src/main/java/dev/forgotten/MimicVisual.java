@@ -27,7 +27,7 @@ public final class MimicVisual {
  return LayerDefinition.create(mesh,64,64).bakeRoot();
  }
  @SubscribeEvent public static void pre(RenderLivingEvent.Pre<?,?> e){
- var mob=e.getEntity();if(!mob.getTags().contains("forgotten_temporary")||!mob.hasCustomName())return;String name=mob.getCustomName().getString();if(!NAMES.contains(name))return;
+ var mob=e.getEntity();if(!net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()).getNamespace().equals("forgotten")||!mob.hasCustomName())return;String name=mob.getCustomName().getString();if(!NAMES.contains(name))return;
  var model=MODELS.computeIfAbsent(name,MimicVisual::build);
  float t=mob.tickCount+e.getPartialTick();float speed=(float)Math.min(1,mob.getDeltaMovement().horizontalDistance()*8);
  for(int i=0;i<2;i++){float swing=Mth.cos(t*.65f+i*Mth.PI)*speed;model.getChild("arm"+i).xRot=swing;model.getChild("leg"+i).xRot=-swing;}
@@ -36,7 +36,7 @@ public final class MimicVisual {
  var pose=e.getPoseStack();pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(180-mob.yBodyRot));
  if(mob.isNoGravity()){pose.translate(0,mob.getBbHeight(),0);pose.mulPose(Axis.ZP.rotationDegrees(180));}else if(mob.horizontalCollision&&!mob.onGround())pose.mulPose(Axis.XP.rotationDegrees(-90));
  pose.scale(-1,-1,1);pose.translate(0,-1.501,0);
- String texture=switch(name){case "Crawler"->"crawler";case "Faceless"->"faceless";case "The Mimic"->"mimic_revealed";default->"forgotten";};
+ String texture=name.equals("The Mimic")?"mimic":name.toLowerCase(Locale.ROOT).replace(' ','_');
  model.render(pose,e.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(new ResourceLocation("forgotten","textures/entity/"+texture+".png"))),e.getPackedLight(),OverlayTexture.NO_OVERLAY);
  pose.popPose();e.setCanceled(true);
  }
