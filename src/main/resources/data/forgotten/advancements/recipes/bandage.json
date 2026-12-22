@@ -1,0 +1,1 @@
+{"parent":"minecraft:recipes/root","criteria":{"has_material":{"trigger":"minecraft:inventory_changed","conditions":{"items":[{"items":["minecraft:white_wool"]}]}}},"rewards":{"recipes":["forgotten:bandage"]}}

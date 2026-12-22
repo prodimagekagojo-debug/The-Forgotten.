@@ -24,6 +24,9 @@ public final class MimicVisual {
  for(int i=0;i<2;i++){float sign=i==0?-1:1;
  root.addOrReplaceChild("arm"+i,CubeListBuilder.create().texOffs(40,16).addBox(-2,0,-2,4,crawl?18:14,4),PartPose.offset(sign*6,14-h,0));
  root.addOrReplaceChild("leg"+i,CubeListBuilder.create().texOffs(0,16).addBox(-2,0,-2,4,12,4),PartPose.offset(sign*2.5f,12,0));}
+ if(crawl){for(int i=0;i<4;i++)root.addOrReplaceChild("spine"+i,CubeListBuilder.create().texOffs(0,0).addBox(-1,-5,-1,2,5,2),PartPose.offset(0,3-i*3,3));}
+ if(Set.of("Forgotten","Void Herald","Bone Singer","Grave Keeper").contains(name)){for(int i=0;i<2;i++)root.addOrReplaceChild("horn"+i,CubeListBuilder.create().texOffs(0,0).addBox(-1,-7,-1,2,7,2),PartPose.offset(i==0?-3:3,4-h,0));}
+ if(name.equals("Lost Miner"))root.addOrReplaceChild("helmet",CubeListBuilder.create().texOffs(0,0).addBox(-5,-9,-5,10,3,10),PartPose.offset(0,12-h,0));
  return LayerDefinition.create(mesh,64,64).bakeRoot();
  }
  @SubscribeEvent public static void pre(RenderLivingEvent.Pre<?,?> e){
@@ -32,7 +35,11 @@ public final class MimicVisual {
  float t=mob.tickCount+e.getPartialTick();float speed=(float)Math.min(1,mob.getDeltaMovement().horizontalDistance()*8);
  for(int i=0;i<2;i++){float swing=Mth.cos(t*.65f+i*Mth.PI)*speed;model.getChild("arm"+i).xRot=swing;model.getChild("leg"+i).xRot=-swing;}
  if(mob instanceof net.minecraft.world.entity.Mob m&&m.isAggressive()){model.getChild("arm0").xRot=-1.5f+Mth.sin(t*.8f)*.5f;model.getChild("arm1").xRot=-1.5f;}
- model.getChild("head").xRot=mob.getXRot()*Mth.DEG_TO_RAD;
+ model.getChild("head").xRot=mob.getXRot()*Mth.DEG_TO_RAD+Mth.sin(t*.09f)*.04f;
+ model.getChild("head").yRot=Mth.wrapDegrees(mob.yHeadRot-mob.yBodyRot)*Mth.DEG_TO_RAD;
+ model.getChild("body").zRot=Mth.sin(t*.12f)*.035f;
+ for(int i=0;i<2;i++)model.getChild("arm"+i).zRot=(i==0?-1:1)*(.08f+Mth.sin(t*.15f)*.035f);
+ if(mob.isNoGravity())for(int i=0;i<2;i++){model.getChild("arm"+i).xRot=-1.1f+Mth.sin(t*.4f+i*Mth.PI)*.4f;model.getChild("leg"+i).xRot=.7f+Mth.cos(t*.4f+i*Mth.PI)*.4f;}
  var pose=e.getPoseStack();pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(180-mob.yBodyRot));
  if(mob.isNoGravity()){pose.translate(0,mob.getBbHeight(),0);pose.mulPose(Axis.ZP.rotationDegrees(180));}else if(mob.horizontalCollision&&!mob.onGround())pose.mulPose(Axis.XP.rotationDegrees(-90));
  pose.scale(-1,-1,1);pose.translate(0,-1.501,0);

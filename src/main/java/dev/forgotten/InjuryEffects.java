@@ -21,6 +21,7 @@ public final class InjuryEffects {
  if(e.phase!=TickEvent.Phase.END||!(e.player instanceof ServerPlayer p)||!p.isAlive()||p.isCreative()||p.isSpectator())return;
  var l=p.serverLevel();long t=l.getGameTime();
  if(t%10==0&&t<p.getPersistentData().getLong("forgotten_bleed_until"))l.sendParticles(BLOOD,p.getX(),p.getY()+.08,p.getZ(),3,.12,.02,.12,0);
+ if(t%40==0&&t<p.getPersistentData().getLong("forgotten_bleed_until")&&p.getHealth()>2){p.setHealth(Math.max(2,p.getHealth()-1));p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,45,0,false,false));}
  if(t%30==0&&p.getHealth()<p.getMaxHealth()*.35f)l.playSound(null,p.blockPosition(),ForgottenRegistry.PULSE.get(),SoundSource.PLAYERS,.45f,1.3f);
  }
 }
