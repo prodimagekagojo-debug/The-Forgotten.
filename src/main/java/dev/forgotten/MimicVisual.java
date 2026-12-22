@@ -8,7 +8,18 @@ import net.minecraft.world.entity.monster.Zombie;
 @Mod.EventBusSubscriber(modid="forgotten",value=Dist.CLIENT)
 public final class MimicVisual {
  @SubscribeEvent public static void pre(RenderLivingEvent.Pre<?,?> e){
- if(!(e.getEntity() instanceof Zombie z)||!z.hasCustomName()||!z.getCustomName().getString().equals("The Mimic"))return;
- e.getPoseStack().scale(1.15f,1.35f,1.05f);
+ var mob=e.getEntity();
+ if(!mob.hasCustomName())return;
+ String name=mob.getCustomName().getString();
+ var pose=e.getPoseStack();
+ if(name.equals("The Mimic"))pose.scale(1.15f,1.35f,1.05f);
+ boolean crawler=java.util.Set.of("Crawler","Silent Child","Blind Hunter","Shadow").contains(name);
+ if(!crawler)return;
+ if(mob.isNoGravity()){
+ pose.translate(0,mob.getBbHeight(),0);
+ pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
+ }else if(mob.horizontalCollision&&!mob.onGround()){
+ pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
+ }
  }
 }
