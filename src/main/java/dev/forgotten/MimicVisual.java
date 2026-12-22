@@ -27,7 +27,7 @@ public final class MimicVisual {
  return LayerDefinition.create(mesh,64,64).bakeRoot();
  }
  @SubscribeEvent public static void pre(RenderLivingEvent.Pre<?,?> e){
- var mob=e.getEntity();if(!mob.hasCustomName())return;String name=mob.getCustomName().getString();if(!NAMES.contains(name))return;
+ var mob=e.getEntity();if(!mob.getTags().contains("forgotten_temporary")||!mob.hasCustomName())return;String name=mob.getCustomName().getString();if(!NAMES.contains(name))return;
  var model=MODELS.computeIfAbsent(name,MimicVisual::build);
  float t=mob.tickCount+e.getPartialTick();float speed=(float)Math.min(1,mob.getDeltaMovement().horizontalDistance()*8);
  for(int i=0;i<2;i++){float swing=Mth.cos(t*.65f+i*Mth.PI)*speed;model.getChild("arm"+i).xRot=swing;model.getChild("leg"+i).xRot=-swing;}
