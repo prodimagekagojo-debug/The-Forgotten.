@@ -23,6 +23,6 @@ public final class HorrorEvents {
  int i=r.nextInt(Math.min(TYPES.length,3+c*2));var b=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.blockPosition().offset(10+r.nextInt(8),0,8));
  if(Math.abs(b.getY()-p.getBlockY())>8)return;
  var mob=TYPES[i].create(l);if(mob==null)return;mob.moveTo(b.getX()+.5,b.getY(),b.getZ()+.5,0,0);if(!l.noCollision(mob))return;
- mob.setCustomName(Component.literal(NAMES[i]));mob.addTag("forgotten_temporary");mob.getPersistentData().putLong("expire",l.getGameTime()+1200);l.addFreshEntity(mob);
+ mob.setCustomName(Component.literal(NAMES[i]));mob.addTag("forgotten_temporary");mob.getPersistentData().putLong("expire",l.getGameTime()+1200);if(mob instanceof net.minecraft.world.entity.LivingEntity living)PredatorPhysics.buff(living,100+i*10);if(i==2||i==10||i==11||i==16)mob.addTag("forgotten_ceiling");l.addFreshEntity(mob);
  }
 }

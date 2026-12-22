@@ -42,9 +42,9 @@ public class Forgotten {
  z.setCustomName(Component.literal(q.getGameProfile().getName()));z.setCustomNameVisible(true);z.setSilent(true);z.setNoAi(false);
  for(var slot:EquipmentSlot.values()){z.setItemSlot(slot,q.getItemBySlot(slot).copy());z.setDropChance(slot,0f);}
  z.addTag("forgotten_temporary");z.getPersistentData().putLong("expire",l.getGameTime()+3600);z.getPersistentData().putUUID("victim",p.getUUID());z.getPersistentData().putLong("reveal",l.getGameTime()+600+p.getRandom().nextInt(1200));
- l.addFreshEntity(z);
+ PredatorPhysics.buff(z,240);l.addFreshEntity(z);
  
  }
  }
- @SubscribeEvent public void cleanup(TickEvent.LevelTickEvent e){if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel l)||l.getGameTime()%20!=0)return;for(var x:l.getAllEntities())if(x.getTags().contains("forgotten_temporary")){if(l.getGameTime()>=x.getPersistentData().getLong("expire"))x.discard();else if(x instanceof Zombie z)MimicBrain.tick(l,z);}}
+ @SubscribeEvent public void cleanup(TickEvent.LevelTickEvent e){if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel l)||l.getGameTime()%20!=0)return;for(var x:l.getAllEntities())if(x.getTags().contains("forgotten_temporary")){if(l.getGameTime()>=x.getPersistentData().getLong("expire"))x.discard();else {PredatorPhysics.tick(x);if(x instanceof Zombie z)MimicBrain.tick(l,z);}}}
 }
