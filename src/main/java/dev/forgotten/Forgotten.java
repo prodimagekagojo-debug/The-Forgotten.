@@ -26,7 +26,7 @@ public class Forgotten {
  int c=d.getInt("chapter");
  if(c<TIMES.length&&t>=TIMES[c]*1200L){
  var book=new ItemStack(Items.WRITTEN_BOOK);var tag=book.getOrCreateTag();tag.putString("title","The Forgotten "+(c+1));tag.putString("author","Unknown");var pages=new ListTag();pages.add(StringTag.valueOf(Component.Serializer.toJson(Component.literal(NOTES[c]))));tag.put("pages",pages);if(!p.getInventory().add(book))p.drop(book,false);
- p.sendSystemMessage(Component.literal(NOTES[c]));d.putInt("chapter",++c);
+ p.sendSystemMessage(Component.literal(NOTES[c]));d.putInt("chapter",++c);if(c==12&&d.getInt("grandpa_stage")==5)p.sendSystemMessage(Component.literal("В последней записи дедушки обнаружилось предупреждение: не отвечай двойнику. Ты сохранил память о нём."));
  }
  GrandpaChapter.tick(p,d,t,c);
  NightDarkness.tick(p,t);
