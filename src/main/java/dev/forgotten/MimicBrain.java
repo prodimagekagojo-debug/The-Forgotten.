@@ -11,7 +11,7 @@ public final class MimicBrain {
  public static void tick(ServerLevel l,Zombie z){
  var d=z.getPersistentData(); if(!d.hasUUID("victim"))return;
  var target=l.getPlayerByUUID(d.getUUID("victim"));if(target==null)return;
- if(l.getGameTime()>=d.getLong("reveal")){z.setTarget(target);z.setSilent(false);z.setSprinting(true);return;}
+ if(l.getGameTime()>=d.getLong("reveal")){z.setCustomName(net.minecraft.network.chat.Component.literal("The Mimic"));z.setTarget(target);z.setSilent(false);z.setSprinting(true);return;}
  z.setTarget(null);z.setAggressive(false);
  if(z.getNavigation() instanceof GroundPathNavigation n)n.setCanOpenDoors(true);
  var r=z.getRandom();var b=z.blockPosition();
