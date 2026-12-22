@@ -39,12 +39,12 @@ public class Forgotten {
  var z=EntityType.ZOMBIE.create(l);if(z==null)return;
  var others=l.players().stream().filter(q->q!=p).toList();var q=others.isEmpty()?p:others.get(p.getRandom().nextInt(others.size()));
  z.moveTo(b.getX()+.5,b.getY(),b.getZ()+.5,0,0);if(!l.noCollision(z))return;
- z.setCustomName(Component.literal(q.getGameProfile().getName()));z.setCustomNameVisible(true);z.setSilent(true);z.setNoAi(c<4);
+ z.setCustomName(Component.literal(q.getGameProfile().getName()));z.setCustomNameVisible(true);z.setSilent(true);z.setNoAi(false);
  for(var slot:EquipmentSlot.values()){z.setItemSlot(slot,q.getItemBySlot(slot).copy());z.setDropChance(slot,0f);}
- z.addTag("forgotten_temporary");z.getPersistentData().putLong("expire",l.getGameTime()+400);
- if(l.addFreshEntity(z)&&c>=4)z.setTarget(p);
- p.sendSystemMessage(Component.literal("[Эхо] <"+q.getGameProfile().getName()+"> Иди сюда..."));
+ z.addTag("forgotten_temporary");z.getPersistentData().putLong("expire",l.getGameTime()+3600);z.getPersistentData().putUUID("victim",p.getUUID());z.getPersistentData().putLong("reveal",l.getGameTime()+600+p.getRandom().nextInt(1200));
+ l.addFreshEntity(z);
+ 
  }
  }
- @SubscribeEvent public void cleanup(TickEvent.LevelTickEvent e){if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel l)||l.getGameTime()%20!=0)return;for(var x:l.getAllEntities())if(x.getTags().contains("forgotten_temporary")&&l.getGameTime()>=x.getPersistentData().getLong("expire"))x.discard();}
+ @SubscribeEvent public void cleanup(TickEvent.LevelTickEvent e){if(e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel l)||l.getGameTime()%20!=0)return;for(var x:l.getAllEntities())if(x.getTags().contains("forgotten_temporary")){if(l.getGameTime()>=x.getPersistentData().getLong("expire"))x.discard();else if(x instanceof Zombie z)MimicBrain.tick(l,z);}}
 }
