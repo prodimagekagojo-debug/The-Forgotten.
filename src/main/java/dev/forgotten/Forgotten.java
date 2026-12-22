@@ -16,7 +16,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.*;
 @Mod("forgotten")
 public class Forgotten {
- public Forgotten(){MinecraftForge.EVENT_BUS.register(this);}
+ public Forgotten(){MinecraftForge.EVENT_BUS.register(this);ForgottenRegistry.init(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus());}
  static final int[] TIMES={1,45,100,180,260,360,480,600,720,900,1140,1440};
  static final String[] NOTES={"Оно слышит шаги.","Я видел своего друга дважды.","Мы исчезали по одному.","Двойники помнят наши имена.","Доживи до рассвета.","Оно всё ещё помнит тебя.","Вход в шахту исчез.","Кто-то открывает двери ночью.","Не доверяй голосам.","Следы ведут под землю.","Последний свидетель исчез.","Ты пережил сутки. Оно осталось."};
  @SubscribeEvent public void tick(TickEvent.PlayerTickEvent e){
@@ -36,7 +36,7 @@ public class Forgotten {
  if(c>=2&&t%9600==0){
  var b=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.blockPosition().offset(8,0,8));
  if(Math.abs(b.getY()-p.getBlockY())>6)return;
- var z=EntityType.ZOMBIE.create(l);if(z==null)return;
+ var z=ForgottenRegistry.TYPES.get(22).get().create(l);if(z==null)return;
  var others=l.players().stream().filter(q->q!=p).toList();var q=others.isEmpty()?p:others.get(p.getRandom().nextInt(others.size()));
  z.moveTo(b.getX()+.5,b.getY(),b.getZ()+.5,0,0);if(!l.noCollision(z))return;
  z.setCustomName(Component.literal(q.getGameProfile().getName()));z.setCustomNameVisible(true);z.setSilent(true);z.setNoAi(false);
